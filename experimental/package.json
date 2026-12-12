@@ -1,0 +1,32 @@
+{
+  "name": "@derivault/experimental",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@10.34.9",
+  "engines": {
+    "node": ">=22.22.0"
+  },
+  "exports": {
+    ".": "./dist/index.js",
+    "./node": "./dist/node.js"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "demo": "pnpm build && node dist/demo.js",
+    "test:evm": "pnpm build && node evm/run.mjs"
+  },
+  "dependencies": {
+    "@kevaundray/lean-pq": "0.23.0",
+    "@noble/hashes": "2.2.0",
+    "@scure/bip39": "2.2.0",
+    "viem": "2.58.13"
+  },
+  "devDependencies": {
+    "@types/node": "22.20.8",
+    "typescript": "5.9.3",
+    "vitest": "4.1.12"
+  }
+}
