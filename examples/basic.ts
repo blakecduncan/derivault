@@ -29,11 +29,15 @@ const source = createSignatureUnlockSource({
   signMessage: (message) => account.signMessage({ message }),
 });
 
-const keyvault = await openKeyvault(source, { verifyDeterminism: true });
+// Enrollment checks repeatability only within this session. Persist the
+// public reference in a trusted profile and verify independent backups.
+const enrollment = await openKeyvault(source, { verifyDeterminism: true });
+const expectedStealthMetaAddress = enrollment.stealthMetaAddress;
 
-console.log("RAILGUN mnemonic:      ", keyvault.railgunSeed.mnemonic);
-console.log("RAILGUN encryptionKey: ", keyvault.railgunSeed.encryptionKey);
-console.log("Stealth meta-address:  ", keyvault.stealthMetaAddress);
+// On later visits, load the original reference before using the wallet.
+// A missing reference or a mismatch should lead to recovery.
+const keyvault = await openKeyvault(source, { expectedStealthMetaAddress });
+console.log("Matched the original stealth identity.");
 
 // A sender generates a one-time stealth address for this recipient.
 const meta = parseStealthMetaAddress(keyvault.stealthMetaAddress);
@@ -46,7 +50,6 @@ const stealthPrivateKey = deriveStealthPrivateKey({
   viewingPrivateKey: keyvault.stealth.viewingPrivateKey,
   ephemeralPublicKey: announcement.ephemeralPublicKey,
 });
-console.log("Recipient's key for it:      ", stealthPrivateKey);
 console.log(
   "Controls that address:       ",
   privateKeyToAccount(stealthPrivateKey).address.toLowerCase() ===

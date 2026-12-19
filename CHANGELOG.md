@@ -3,6 +3,16 @@
 All notable changes to this project are documented here. This project adheres to
 [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Added
+
+- `openKeyvault` accepts a trusted `expectedStealthMetaAddress` to check
+  returning users across sessions. An invalid reference or different identity
+  raises `KeyvaultIdentityError`. Existing calls and v1 derivations are unchanged.
+- The quickstart covers enrollment, returning users and what to save for each
+  wallet feature. The example no longer prints secrets.
+
 ## [0.3.0]
 
 ### Fixed

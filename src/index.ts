@@ -10,7 +10,12 @@ export type {
   UnlockSourceKind,
 } from "./types";
 export { buildUnlockMessage, KEYVAULT_UNLOCK_VERSION } from "./messages";
-export { openKeyvault, KeyvaultDeterminismError } from "./keyvault";
+export {
+  openKeyvault,
+  KeyvaultDeterminismError,
+  KeyvaultIdentityError,
+  type OpenKeyvaultOptions,
+} from "./keyvault";
 export { createSignatureUnlockSource } from "./sources/signature";
 export {
   createWebAuthnPrfUnlockSource,

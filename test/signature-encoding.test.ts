@@ -58,6 +58,9 @@ describe("signature encoding canonicalization", () => {
     expect(kvCompact.railgunSeed.encryptionKey).toBe(kvV.railgunSeed.encryptionKey);
     expect(kvYParity.stealthMetaAddress).toBe(kvV.stealthMetaAddress);
     expect(kvCompact.stealthMetaAddress).toBe(kvV.stealthMetaAddress);
+    await expect(openKeyvault(sourceReturning(form_compact), {
+      expectedStealthMetaAddress: kvV.stealthMetaAddress,
+    })).resolves.toEqual(kvV);
   });
 
   it("rejects a signature that recovers to a different address", async () => {
