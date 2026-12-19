@@ -66,7 +66,7 @@
   "dependencies": {
     "@noble/curves": "^1.9.7",
     "@scure/bip39": "^2.2.0",
-    "viem": "^2.54.6"
+    "viem": "^2.58.13"
   },
   "devDependencies": {
     "@arethetypeswrong/cli": "^0.18.4",
@@ -82,7 +82,9 @@
   "packageManager": "pnpm@10.34.9",
   "pnpm": {
     "overrides": {
-      "tsup@8>esbuild": "0.28.2"
+      "tsup@8>esbuild": "0.28.2",
+      "vite@>=8 <8.3.7": "8.3.8",
+      "semver@>=7 <7.8.6": "7.8.6"
     },
     "onlyBuiltDependencies": [
       "esbuild"
